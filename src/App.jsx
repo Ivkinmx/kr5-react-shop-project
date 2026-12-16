@@ -9,6 +9,7 @@ import CartPage from './pages/CartPage';
 import AccountPage from './pages/AccountPage';
 import ProductDetailsPage from './pages/ProductDetailsPage';
 import ToastContainer from './components/ToastContainer';
+import SearchModal from './components/SearchModal';
 import { fetchProducts } from './api/productsApi';
 
 function readStorage(key, fallback) {
