@@ -339,6 +339,7 @@ function handleSelectProduct(productId) {
         onToggleTheme={handleToggleTheme}
         user={currentUser}
         products={products}
+        onOpenSearch={() => setIsSearchOpen(true)}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         onSearchSubmit={handleSearchSubmit}

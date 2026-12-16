@@ -11,6 +11,7 @@ function Header({
   products = [],
   searchQuery = '',
   onSearchChange,
+  onOpenSearch,
   onSearchSubmit,
   onSelectProduct,
 }) {
