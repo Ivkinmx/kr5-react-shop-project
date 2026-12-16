@@ -83,6 +83,30 @@ useEffect(() => {
 }, []);
 
   useEffect(() => {
+  const PAGE_TITLES = {
+    home: 'Главная',
+    catalog: 'Каталог',
+    reviews: 'Отзывы',
+    contacts: 'О нас и контакты',
+    cart: 'Корзина',
+    account: 'Личный кабинет',
+  };
+
+  if (currentPage === 'product') {
+    const currentProduct = products.find(
+      (item) => String(item.id) === String(selectedProductId)
+    );
+    document.title = currentProduct
+      ? `Setup_Builder — ${currentProduct.title}`
+      : 'Setup_Builder — Товар';
+    return;
+  }
+
+  const pageLabel = PAGE_TITLES[currentPage] || 'Главная';
+  document.title = `Setup_Builder — ${pageLabel}`;
+}, [currentPage, selectedProductId, products]);
+
+  useEffect(() => {
     if (currentUser) {
       localStorage.setItem('shop_current_user', JSON.stringify(currentUser));
     } else {
