@@ -9,6 +9,7 @@ import CartPage from './pages/CartPage';
 import AccountPage from './pages/AccountPage';
 import ProductDetailsPage from './pages/ProductDetailsPage';
 import ToastContainer from './components/ToastContainer';
+import SearchModal from './components/SearchModal';
 import { fetchProducts } from './api/productsApi';
 
 function readStorage(key, fallback) {
@@ -61,7 +62,7 @@ function App() {
   );
   const [compareIds, setCompareIds] = useState([]);
   const [toasts, setToasts] = useState([]);
-
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
