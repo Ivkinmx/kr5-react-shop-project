@@ -148,7 +148,7 @@ function Header({
           </button>
           <button
             type="button"
-            className="icon-button"
+            className="header-search-btn"
             onClick={onOpenSearch}
             aria-label="Открыть поиск"
             title="Поиск по сайту (Ctrl+K)"
