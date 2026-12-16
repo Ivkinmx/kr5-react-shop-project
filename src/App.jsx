@@ -62,7 +62,7 @@ function App() {
   );
   const [compareIds, setCompareIds] = useState([]);
   const [toasts, setToasts] = useState([]);
-
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
