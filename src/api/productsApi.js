@@ -1,3 +1,9 @@
+import productsData from '../data/products.json';
+
+export async function fetchProducts() {
+  return productsData;
+}
+
 const BASE_URL = import.meta.env.BASE_URL;
 
 export async function fetchProducts() {
