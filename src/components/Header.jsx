@@ -103,102 +103,6 @@ function Header({
             </ul>
           </nav>
         </div>
-
-        <div className="header-search" ref={searchBoxRef}>
-          <form
-            className="header-search__form"
-            onSubmit={handleFormSubmit}
-            role="search"
-          >
-            <input
-              type="search"
-              className="header-search__input"
-              placeholder="Поиск: ПК, мышь, SSD..."
-              value={searchQuery}
-              aria-label="Поиск по каталогу"
-              onFocus={() => {
-                if (trimmedQuery) setIsDropdownOpen(true);
-              }}
-              onChange={(e) => {
-                onSearchChange?.(e.target.value);
-                setIsDropdownOpen(Boolean(e.target.value.trim()));
-              }}
-            />
-
-            {searchQuery && (
-              <button
-                type="button"
-                className="header-search__clear"
-                aria-label="Очистить поиск"
-                onClick={() => {
-                  onSearchChange?.('');
-                  setIsDropdownOpen(false);
-                }}
-              >
-                ×
-              </button>
-            )}
-
-            <button
-              type="submit"
-              className="button button--secondary header-search__submit"
-              aria-label="Найти"
-            >
-              Найти
-            </button>
-          </form>
-
-          {isDropdownOpen && trimmedQuery && (
-            <div className="header-search__dropdown" role="listbox">
-              {matchedProducts.length > 0 ? (
-                <>
-                  <ul className="header-search__list">
-                    {matchedProducts.map((item) => (
-                      <li key={item.id} className="header-search__item">
-                        <button
-                          type="button"
-                          className="header-search__result-btn"
-                          onClick={() => {
-                            setIsDropdownOpen(false);
-                            onSelectProduct?.(item.id);
-                          }}
-                        >
-                          <img
-                            src={item.image}
-                            alt={item.title}
-                            className="header-search__thumb"
-                          />
-                          <span className="header-search__meta">
-                            <span className="header-search__name">{item.title}</span>
-                            <span className="header-search__price">
-                              {Number(item.price).toLocaleString('ru-RU')} руб.
-                            </span>
-                          </span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <button
-                    type="button"
-                    className="header-search__all-btn"
-                    onClick={() => {
-                      setIsDropdownOpen(false);
-                      onSearchSubmit?.(searchQuery);
-                    }}
-                  >
-                    Показать все результаты в каталоге
-                  </button>
-                </>
-              ) : (
-                <div className="header-search__empty">
-                  Ничего не найдено по запросу «{searchQuery.trim()}»
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-
         <div className="site-header__contacts">
           <a href="tel:+78005553535" className="site-header__phone">
             +7 (800) 555-35-35
@@ -241,7 +145,15 @@ function Header({
           >
             {theme === 'dark' ? '☀' : '☾'}
           </button>
-
+          <button
+            type="button"
+            className="icon-button"
+            onClick={onOpenSearch}
+            aria-label="Открыть поиск"
+            title="Поиск по сайту (Ctrl+K)"
+          >
+            🔍
+          </button>
           <button
             type="button"
             className="button button--primary site-header__btn"

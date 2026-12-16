@@ -70,6 +70,17 @@ function App() {
     localStorage.setItem('shop_users', JSON.stringify(users));
   }, [users]);
 
+useEffect(() => {
+  function handleShortcut(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      setIsSearchOpen((prev) => !prev);
+    }
+  }
+  window.addEventListener('keydown', handleShortcut);
+  return () => window.removeEventListener('keydown', handleShortcut);
+}, []);
+
   useEffect(() => {
     if (currentUser) {
       localStorage.setItem('shop_current_user', JSON.stringify(currentUser));
@@ -383,6 +394,17 @@ function handleSelectProduct(productId) {
     onNavigate={setCurrentPage}
   />
 )}
+
+<SearchModal
+  isOpen={isSearchOpen}
+  onClose={() => setIsSearchOpen(false)}
+  products={products}
+  searchQuery={searchQuery}
+  onSearchChange={setSearchQuery}
+  onSearchSubmit={handleSearchSubmit}
+  onSelectProduct={handleSelectProduct}
+  onNavigate={setCurrentPage}
+/>  
 
         {currentPage === 'reviews' && (
           <ReviewsPage
