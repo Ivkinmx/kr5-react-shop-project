@@ -1,12 +1,12 @@
-const PRODUCTS_URL = '/products.json';
+const BASE_URL = import.meta.env.BASE_URL;
 
 export async function fetchProducts() {
-  const response = await fetch(PRODUCTS_URL);
+  // Если файл лежит в public/data/products.json:
+  const response = await fetch(`${BASE_URL}data/products.json`);
+  // Если файл лежит прямо в public/products.json — используй: `${BASE_URL}products.json`
 
   if (!response.ok) {
     throw new Error(`Ошибка загрузки товаров: ${response.status}`);
   }
-
-  const data = await response.json();
-  return data;
+  return response.json();
 }
